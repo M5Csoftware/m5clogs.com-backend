@@ -2,27 +2,29 @@ import "dotenv/config";
 
 const required = (name) => {
   const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
+  if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
 };
 
-const port = Number(process.env.PORT ?? 3000);
-
+const port = Number(process.env.PORT ?? 3001);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT must be an integer between 1 and 65535");
 }
+
+// CORS_ORIGIN can be a comma-separated list:
+//   CORS_ORIGIN=http://localhost:3000,https://m5clogs-com-frontend.vercel.app
+const corsOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   port,
   mongoUri: required("MONGODB_URI"),
-  corsOrigin: process.env.CORS_ORIGIN ?? "*",
-  jwtSecret: required("JWT_SECRET"),
+  corsOrigins, // ← array now
+  jwtSecret: process.env.JWT_SECRET ?? "change-me-in-production",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "12h",
-  adminId: required("ADMIN_ID"),
-  adminPassword: required("ADMIN_PASSWORD")
+  adminId: process.env.ADMIN_ID ?? "admin",
+  adminPassword: process.env.ADMIN_PASSWORD ?? "admin",
 };

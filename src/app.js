@@ -11,10 +11,30 @@ export const app = express();
 
 app.use(
   cors({
-    origin: env.corsOrigin, // http://localhost:3000
+    origin(origin, callback) {
+      // Allow requests with no origin (curl, Postman, mobile apps, server-to-server)
+      if (!origin) return callback(null, true);
+
+      // Allow any explicitly configured origin
+      if (env.corsOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      // Helpful during development: allow Vercel *preview* deployments
+      // (comment out for strict production)
+      if (
+        origin.endsWith(".vercel.app") &&
+        origin.includes("m5clogs-com-frontend")
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked: ${origin}`));
+    },
     credentials: true,
-  })
+  }),
 );
+
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
