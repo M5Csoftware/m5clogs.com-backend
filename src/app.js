@@ -8,6 +8,7 @@ import { ticketRouter } from "./routes/ticket.routes.js";
 import { contactRouter } from "./routes/contact.routes.js";
 import { quoteRouter } from "./routes/quote.routes.js";
 import { blogRouter, adminBlogRouter } from "./routes/blog.routes.js";
+import { uploadRouter } from "./routes/upload.routes.js";
 import { seaFreightRouter } from "./routes/sea-freight.routes.js";
 
 export const app = express();
@@ -37,6 +38,9 @@ app.use(
     credentials: true,
   }),
 );
+
+// Higher body limit strictly for authenticated image uploads only.
+app.use("/api/admin/upload", uploadRouter);
 
 app.use(express.json({ limit: "1mb" }));
 
