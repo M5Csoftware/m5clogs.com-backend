@@ -7,6 +7,7 @@ import { shipmentRouter } from "./routes/shipment.routes.js";
 import { ticketRouter } from "./routes/ticket.routes.js";
 import { contactRouter } from "./routes/contact.routes.js";
 import { quoteRouter } from "./routes/quote.routes.js";
+import { blogRouter, adminBlogRouter } from "./routes/blog.routes.js";
 export const app = express();
 
 app.use(
@@ -45,6 +46,8 @@ app.use("/api/shipments", shipmentRouter);
 app.use("/api/tickets", ticketRouter);
 app.use("/api/contact", contactRouter);
 app.use("/api/quotes", quoteRouter);
+app.use("/api/blogs", blogRouter);
+app.use("/api/admin/blogs", adminBlogRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
