@@ -27,4 +27,11 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "12h",
   adminId: process.env.ADMIN_ID ?? "admin",
   adminPassword: process.env.ADMIN_PASSWORD ?? "admin",
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME?.trim() || "",
+    apiKey: process.env.CLOUDINARY_API_KEY?.trim() || "",
+    apiSecret: process.env.CLOUDINARY_API_SECRET?.trim() || "",
+    uploadFolder:
+      process.env.CLOUDINARY_UPLOAD_FOLDER?.trim() || "m5clogs-com-blogs",
+  },
 };
