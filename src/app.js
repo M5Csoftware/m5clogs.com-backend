@@ -8,6 +8,8 @@ import { ticketRouter } from "./routes/ticket.routes.js";
 import { contactRouter } from "./routes/contact.routes.js";
 import { quoteRouter } from "./routes/quote.routes.js";
 import { blogRouter, adminBlogRouter } from "./routes/blog.routes.js";
+import { seaFreightRouter } from "./routes/sea-freight.routes.js";
+
 export const app = express();
 
 app.use(
@@ -48,6 +50,7 @@ app.use("/api/contact", contactRouter);
 app.use("/api/quotes", quoteRouter);
 app.use("/api/blogs", blogRouter);
 app.use("/api/admin/blogs", adminBlogRouter);
+app.use("/api/sea-freight", seaFreightRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
