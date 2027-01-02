@@ -10,6 +10,7 @@ import { quoteRouter } from "./routes/quote.routes.js";
 import { blogRouter, adminBlogRouter } from "./routes/blog.routes.js";
 import { uploadRouter } from "./routes/upload.routes.js";
 import { seaFreightRouter } from "./routes/sea-freight.routes.js";
+import { crmRouter } from "./routes/crm.routes.js";
 
 export const app = express();
 
@@ -21,6 +22,15 @@ app.use(
 
       // Allow any explicitly configured origin
       if (env.corsOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      // Allow Tauri desktop app origins
+      if (
+        origin === "http://tauri.localhost" ||
+        origin === "https://tauri.localhost" ||
+        origin === "tauri://localhost"
+      ) {
         return callback(null, true);
       }
 
@@ -55,6 +65,7 @@ app.use("/api/quotes", quoteRouter);
 app.use("/api/blogs", blogRouter);
 app.use("/api/admin/blogs", adminBlogRouter);
 app.use("/api/sea-freight", seaFreightRouter);
+app.use("/api/crm", crmRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
