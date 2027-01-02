@@ -1,0 +1,43 @@
+import mongoose from "mongoose";
+
+const crmClientSchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    company: { type: String, required: true, trim: true },
+    person: { type: String, default: "", trim: true },
+    phone: { type: String, default: "", trim: true, index: true },
+    email: { type: String, default: "", trim: true, lowercase: true },
+    city: { type: String, default: "", trim: true },
+    state: { type: String, default: "", trim: true },
+    hub: { type: String, default: "", trim: true },
+    product: { type: String, default: "", trim: true },
+    service: { type: String, default: "E-commerce", trim: true },
+    dest: { type: String, default: "", trim: true },
+    current: { type: String, default: "", trim: true },
+    source: { type: String, default: "Website quote", trim: true },
+    stage: { type: String, default: "New lead", index: true },
+    owner: { type: String, default: "", index: true },
+    potential: { type: String, default: "" },
+    rate: { type: String, default: "" },
+    value: { type: String, default: "" },
+    next: { type: String, default: "" },
+    nt: { type: String, default: "" },
+    created: { type: String, required: true },
+    wonAt: { type: String, default: "" },
+    lastAt: { type: String, default: "" },
+    lastOut: { type: String, default: "" },
+    lastRem: { type: String, default: "" },
+    csLastAt: { type: String, default: "" },
+    csLastOut: { type: String, default: "" },
+    csLastRem: { type: String, default: "" },
+    csNext: { type: String, default: "" },
+    lostReason: { type: String, default: "" },
+    lostTo: { type: String, default: "" },
+    hist: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    websiteRef: { type: String, default: "", index: true },
+    demo: { type: Boolean, default: false },
+  },
+  { timestamps: true },
+);
+
+export const CrmClient = mongoose.model("CrmClient", crmClientSchema);

@@ -25,6 +25,11 @@ export const env = {
   corsOrigins, // ← array now
   jwtSecret: process.env.JWT_SECRET ?? "change-me-in-production",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "12h",
+  crmJwtSecret:
+    process.env.CRM_JWT_SECRET ??
+    `${process.env.JWT_SECRET ?? "change-me-in-production"}:crm`,
+  crmAdminEmail: process.env.CRM_ADMIN_EMAIL ?? "altaf@m5cexpress.com",
+  crmAdminPassword: process.env.CRM_ADMIN_PASSWORD ?? "admin123",
   adminId: process.env.ADMIN_ID ?? "admin",
   adminPassword: process.env.ADMIN_PASSWORD ?? "admin",
   cloudinary: {
